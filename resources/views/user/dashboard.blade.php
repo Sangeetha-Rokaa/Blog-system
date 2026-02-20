@@ -1,6 +1,6 @@
 @extends('Layout')
 
-@section('title', 'Dashboard - BlogManagement')
+@section('title', 'Dashboard - BlogHub')
 
 @section('nav-links')
     <span style="color: #667eea;">👤 {{ session('user_name') }}</span>
@@ -315,7 +315,7 @@
                 <h2>✍️ Create New Blog</h2>
             </div>
             <div class="blog-form">
-                <form method="POST" action="{{ route('blog.store') }}" enctype="multipart/form-data">
+                <form method="POST" action="{{ route('blog.store') }}">
                     @csrf
                     <div class="form-group">
                         <label for="title">Blog Title</label>
@@ -324,21 +324,9 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="image">Upload Image (Optional)</label>
-                        <div style="position: relative; border: 2px dashed #667eea; border-radius: 10px; padding: 2rem; text-align: center; cursor: pointer; transition: all 0.3s; background: #f8f9ff;" id="imageDropZone">
-                            <input type="file" id="image" name="image" class="form-control" 
-                                   placeholder="Select image" accept="image/*" 
-                                   style="position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; top: 0; left: 0;">
-                            <div style="pointer-events: none;">
-                                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📸</div>
-                                <div style="color: #667eea; font-weight: 600;">Click or drag image here</div>
-                                <div style="color: #999; font-size: 0.9rem; margin-top: 0.5rem;">Supports: JPG, PNG, GIF (Max 2MB)</div>
-                            </div>
-                        </div>
-                        <div id="imagePreview" style="margin-top: 1rem; display: none;">
-                            <img id="previewImg" src="" alt="Preview" style="max-width: 200px; border-radius: 10px;">
-                            <button type="button" onclick="removeImage()" style="margin-top: 0.5rem; padding: 0.5rem 1rem; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer;">Remove Image</button>
-                        </div>
+                        <label for="image">Image URL (Optional)</label>
+                        <input type="text" id="image" name="image" class="form-control" 
+                               placeholder="https://example.com/image.jpg">
                     </div>
 
                     <div class="form-group">
@@ -410,63 +398,5 @@
             document.getElementById(sectionId).classList.add('active');
         });
     });
-
-    // Image upload preview and drag-drop
-    const imageInput = document.getElementById('image');
-    const imageDropZone = document.getElementById('imageDropZone');
-    const imagePreview = document.getElementById('imagePreview');
-    const previewImg = document.getElementById('previewImg');
-
-    // File selection
-    imageInput.addEventListener('change', function(e) {
-        handleImageSelect(this.files[0]);
-    });
-
-    // Drag and drop
-    imageDropZone.addEventListener('dragover', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        this.style.borderColor = '#667eea';
-        this.style.background = '#e8ecff';
-    });
-
-    imageDropZone.addEventListener('dragleave', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        this.style.borderColor = '#667eea';
-        this.style.background = '#f8f9ff';
-    });
-
-    imageDropZone.addEventListener('drop', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        const files = e.dataTransfer.files;
-        if (files.length > 0) {
-            imageInput.files = files;
-            handleImageSelect(files[0]);
-        }
-    });
-
-    function handleImageSelect(file) {
-        if (file && file.type.startsWith('image/')) {
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                previewImg.src = e.target.result;
-                imagePreview.style.display = 'block';
-                imageDropZone.style.borderColor = '#27ae60';
-                imageDropZone.style.background = '#f0fff4';
-            };
-            reader.readAsDataURL(file);
-        } else {
-            alert('Please select a valid image file');
-        }
-    }
-
-    function removeImage() {
-        imageInput.value = '';
-        imagePreview.style.display = 'none';
-        imageDropZone.style.borderColor = '#667eea';
-        imageDropZone.style.background = '#f8f9ff';
-    }
 </script>
 @endsection
