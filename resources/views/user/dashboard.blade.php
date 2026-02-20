@@ -315,7 +315,7 @@
                 <h2>✍️ Create New Blog</h2>
             </div>
             <div class="blog-form">
-                <form method="POST" action="{{ route('blog.store') }}">
+                <form method="POST" action="{{ route('blog.store') }}" enctype="multipart/form-data">
                     @csrf
                     <div class="form-group">
                         <label for="title">Blog Title</label>
@@ -324,9 +324,8 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="image">Image URL (Optional)</label>
-                        <input type="text" id="image" name="image" class="form-control" 
-                               placeholder="https://example.com/image.jpg">
+                        <label for="image">Upload Image (Optional)</label>
+                        <input type="file" id="image" name="image" class="form-control" accept="image/*">
                     </div>
 
                     <div class="form-group">
